@@ -1,3 +1,50 @@
+# offer-lens
+
+Agent-only real estate offer management MVP.
+
+Tech: Next.js (App Router) + TypeScript + Tailwind, Supabase (DB + Auth + Storage).
+
+## Getting started
+
+1) Upgrade Node to >= 18.18 (or 20.x recommended)
+   - macOS (nvm): nvm install --lts && nvm use --lts
+
+2) Copy envs
+   - cp .env.local.example .env.local
+   - Fill NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY (dev only), Stripe keys if needed
+
+3) Supabase setup
+   - Create a new Supabase project
+   - In the SQL editor, run supabase/schema.sql then supabase/policies.sql
+   - Create a Storage bucket named "proofs" (private)
+
+4) Run the app
+   - npm run dev
+
+5) Seed sample data (optional)
+   - Ensure SUPABASE_SERVICE_ROLE_KEY is set
+   - Install ts-node: npm i -D ts-node (Node >=18)
+   - npm run seed
+
+## Pages
+- /login – email/password sign-in (Supabase Auth)
+- /dashboard – overview + exports
+- /submit-offer – form to create an offer
+- /offer-details/[id] – detail view
+
+## API routes
+- GET/POST /api/offers – list or create your offers
+- GET/PATCH/DELETE /api/offers/[id] – manage a specific offer
+- GET /api/analytics – aggregated stats (anonymized)
+- POST /api/upload – signed upload URL to Storage (bucket: proofs)
+- POST /api/ai/estimate – rule-based acceptance likelihood stub
+
+## Database
+Tables: agents, offers. RLS ensures agents access only their data. A trigger inserts an agent row for each new auth user.
+
+## Notes
+- This is an MVP scaffold. Validate further, add proper error handling, and implement file uploads client-side using the signed URL.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
